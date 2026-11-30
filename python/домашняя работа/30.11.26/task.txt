@@ -1,0 +1,93 @@
+# ==========================================
+# Задание 1
+# ==========================================
+def show_quote():
+    print("“Don't compare yourself with anyone in this world…")
+    print("if you do so, you are insulting yourself.”")
+    print("\t\t\t\t\t\tBill Gates")
+
+
+# ==========================================
+# Задание 2
+# ==========================================
+def show_even_numbers(num1, num2):
+    start = min(num1, num2)
+    end = max(num1, num2)
+    for i in range(start + 1, end):
+        if i % 2 == 0:
+            print(i, end=" ")
+    print()
+
+
+# ==========================================
+# Задание 3
+# ==========================================
+def draw_square(size, symbol, is_filled):
+    for row in range(size):
+        if is_filled or row == 0 or row == size - 1:
+            print(symbol * size)
+        else:
+            print(symbol + " " * (size - 2) + symbol)
+
+
+# ==========================================
+# Задание 4
+# ==========================================
+def find_min_of_five(a, b, c, d, e):
+    return min(a, b, c, d, e)
+
+
+# ==========================================
+# Задание 5
+# ==========================================
+def range_product(start, end):
+    if start > end:
+        start, end = end, start
+    product = 1
+    for i in range(start, end + 1):
+        product *= i
+    return product
+
+
+# ==========================================
+# Задание 6
+# ==========================================
+def count_digits(number):
+    return len(str(abs(number)))
+
+
+# ==========================================
+# Задание 7
+# ==========================================
+def is_palindrome(number):
+    s = str(number)
+    return s == s[::-1]
+
+
+# ==========================================
+# Проверка работы всех функций
+# ==========================================
+if __name__ == "__main__":
+    print("--- Задание 1 ---")
+    show_quote()
+
+    print("\n--- Задание 2 ---")
+    show_even_numbers(3, 12)
+
+    print("\n--- Задание 3 (заполненный и пустой квадраты) ---")
+    draw_square(4, "*", True)
+    print()
+    draw_square(4, "#", False)
+
+    print("\n--- Задание 4 ---")
+    print("Минимум:", find_min_of_five(10, -4, 7, 0, 3))
+
+    print("\n--- Задание 5 ---")
+    print("Произведение в диапазоне (5, 2):", range_product(5, 2))
+
+    print("\n--- Задание 6 ---")
+    print("Количество цифр в 3456:", count_digits(3456))
+
+    print("\n--- Задание 7 ---")
+    print("123321 палиндром?:", is_palindrome(123321))
+    print("421987 палиндром?:", is_palindrome(421987))
