@@ -1,0 +1,32 @@
+# ==========================================
+# Задание 1: Индекс минимального элемента
+# ==========================================
+def find_min_index(numbers):
+    if not numbers:
+        return None
+    min_value = min(numbers)
+    return numbers.index(min_value)
+
+
+# ==========================================
+# Задание 2: Сортировка чисел в строке
+# ==========================================
+def sort_numbers_in_string(numbers_str):
+    if not numbers_str.strip():
+        return ""
+    numbers = [int(x) for x in numbers_str.split()]
+    numbers.sort()
+    return " ".join(str(x) for x in numbers)
+
+
+# ==========================================
+# Проверка работы функций
+# ==========================================
+if __name__ == "__main__":
+    # Тест 1
+    sample_list = [15, 4, 22, -3, 8, -3]
+    print("Индекс минимального элемента:", find_min_index(sample_list))
+
+    # Тест 2
+    text = "42 -5 100 0 12 3"
+    print("Отсортированная строка:", sort_numbers_in_string(text))
