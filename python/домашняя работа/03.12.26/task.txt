@@ -1,0 +1,27 @@
+# 1. Функция, которая принимает список и возвращает индекс минимального элемента
+def find_min_index(numbers):
+  if not numbers:
+    return None
+  return numbers.index(min(numbers))
+
+
+# 2. Функция, которая проверяет, являются ли две строки анаграммами
+def are_anagrams(str1, str2):
+  clean_str1 = str1.lower().replace(" ", "")
+  clean_str2 = str2.lower().replace(" ", "")
+  return sorted(clean_str1) == sorted(clean_str2)
+
+
+# 3. Функция, которая сортирует числа в строке по возрастанию
+def sort_numbers_in_string(numbers_str):
+  if not numbers_str.strip():
+    return ""
+  numbers = [int(x) for x in numbers_str.split()]
+  numbers.sort()
+  return " ".join(str(x) for x in numbers)
+
+
+# --- Проверка работы функций ---
+print("1. Индекс минимального:", find_min_index([10, 4, 2, 8, 2]))
+print("2. Анаграммы:", are_anagrams("Кот", "Ток"))
+print("3. Отсортированные числа:", sort_numbers_in_string("42 5 -10 100 3"))
