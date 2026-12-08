@@ -1,0 +1,91 @@
+# --- Задание 1 ---
+def show_quote():
+    print(
+        "“Don't let the noise of others' opinions\n"
+        "drown out your own inner voice.”\n"
+        "\t\t\t\tSteve Jobs"
+    )
+
+
+# --- Задание 2 ---
+def show_odd_numbers(a, b):
+    start = min(a, b) + 1
+    end = max(a, b)
+    for num in range(start, end):
+        if num % 2 != 0:
+            print(num, end=" ")
+    print()
+
+
+# --- Задание 3 ---
+def draw_line(length, direction, symbol):
+    if direction == "h":
+        print(symbol * length)
+    elif direction == "v":
+        for _ in range(length):
+            print(symbol)
+    else:
+        print("Неверное направление. Используйте 'h' или 'v'.")
+
+
+# --- Задание 4 ---
+def find_max_of_four(a, b, c, d):
+    return max(a, b, c, d)
+
+
+# --- Задание 5 ---
+def sum_in_range(start, end):
+    low = min(start, end)
+    high = max(start, end)
+    return sum(range(low, high + 1))
+
+
+# --- Задание 6 ---
+def is_prime(number):
+    if number < 2:
+        return False
+    for i in range(2, int(number**0.5) + 1):
+        if number % i == 0:
+            return False
+    return True
+
+
+# --- Задание 7 ---
+def is_lucky_number(number):
+    s = str(abs(number))
+    if len(s) != 6:
+        return False
+
+    first_half = int(s[0]) + int(s[1]) + int(s[2])
+    second_half = int(s[3]) + int(s[4]) + int(s[5])
+
+    return first_half == second_half
+
+
+# ==========================================
+# Проверка работы всех функций
+# ==========================================
+if __name__ == "__main__":
+    print("--- Задание 1 ---")
+    show_quote()
+
+    print("\n--- Задание 2 ---")
+    show_odd_numbers(1, 10)
+
+    print("\n--- Задание 3 ---")
+    draw_line(5, "h", "*")
+    draw_line(3, "v", "#")
+
+    print("\n--- Задание 4 ---")
+    print("Максимум:", find_max_of_four(12, 45, 7, 33))
+
+    print("\n--- Задание 5 ---")
+    print("Сумма в диапазоне:", sum_in_range(1, 5))
+
+    print("\n--- Задание 6 ---")
+    print("7 простое?:", is_prime(7))
+    print("10 простое?:", is_prime(10))
+
+    print("\n--- Задание 7 ---")
+    print("123420 счастливое?:", is_lucky_number(123420))
+    print("723422 счастливое?:", is_lucky_number(723422))
