@@ -1,0 +1,61 @@
+# ==================== ФАЙЛ: string_utils.py ====================
+def to_upper(text):
+    return text.upper()
+
+def count_chars(text):
+    return len(text)
+
+def is_palindrome(word):
+    cleaned = word.lower().replace(" ", "")
+    return cleaned[::-1] == cleaned
+
+
+# ==================== ФАЙЛ: random_utils.py ====================
+import random
+
+def get_random_int(start, end):
+    return random.randint(start, end)
+
+def get_random_list(count, start=1, end=100):
+    return [random.randint(start, end) for _ in range(count)]
+
+def shuffle_list(items):
+    shuffled = items.copy()
+    random.shuffle(shuffled)
+    return shuffled
+
+
+# ==================== ФАЙЛ: constants.py ====================
+PI = 3.1415926535
+GRAVITATIONAL_CONSTANT = 6.67430e-11
+SPEED_OF_LIGHT = 299792458
+
+
+# ==================== ФАЙЛ: main.py (тестирование) ====================
+import string_utils
+import random_utils
+import constants
+
+# 1. Тест модуля string_utils
+sample_text = "А роза упала на лапу Азора"
+print("--- Тест string_utils ---")
+print("Верхний регистр:", string_utils.to_upper(sample_text))
+print("Количество символов:", string_utils.count_chars(sample_text))
+print("Палиндром:", string_utils.is_palindrome(sample_text))
+
+# 2. Тест модуля random_utils
+print("\n--- Тест random_utils ---")
+print("Случайное число (1-50):", random_utils.get_random_int(1, 50))
+rand_list = random_utils.get_random_list(5, 1, 20)
+print("Случайный список:", rand_list)
+print("Перемешанный список:", random_utils.shuffle_list(rand_list))
+
+# 3. Тест модуля constants
+print("\n--- Тест constants ---")
+radius = 5
+circle_area = constants.PI * (radius ** 2)
+print(f"Площадь круга (R={radius}): {circle_area:.2f}")
+
+mass = 2  # кг
+energy = mass * (constants.SPEED_OF_LIGHT ** 2)
+print(f"Энергия покоя для массы {mass} кг (E=mc^2): {energy} Дж")
